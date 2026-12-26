@@ -96,8 +96,8 @@ page_top('Slots'); ?>
 <div class="row g-2">
 <label class="col-6 col-md-3">From date<input class="form-control" type="date" name="from" min="<?= date('Y-m-d') ?>" required></label>
 <label class="col-6 col-md-3">To date (optional)<input class="form-control" type="date" name="to"></label>
-<label class="col-6 col-md-3">Start time<input class="form-control" type="time" name="start" value="10:00" required></label>
-<label class="col-6 col-md-3">End time<input class="form-control" type="time" name="end" value="19:00" required></label></div>
+<label class="col-6 col-md-3">Start time<input class="form-control" type="time" name="start" value="09:00" required></label>
+<label class="col-6 col-md-3">End time<input class="form-control" type="time" name="end" value="18:00" required></label></div>
 <div class="my-3"><?php foreach (['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as $i => $d): ?>
 <label class="form-check form-check-inline"><input class="form-check-input" type="checkbox" name="days[]" value="<?= $i + 1 ?>" <?= $i < 5 ? 'checked' : '' ?>> <?= $d ?></label>
 <?php endforeach ?></div>
