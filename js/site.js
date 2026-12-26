@@ -1,0 +1,1 @@
+if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}));document.querySelectorAll('.card-p,h2').forEach(el=>{el.classList.add('rv');o.observe(el)})}

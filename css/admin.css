@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Jost:wght@300;400;500;600;700&display=swap');
+
+:root{--navy:#14284b;--gold:#b8933f;--text:#4a5750;--soft:#f4f8fc;--line:#dbe4ee}
+*{box-sizing:border-box}
+body,body.bg-light{font-family:'Jost',sans-serif!important;font-weight:300;font-size:1.05rem;line-height:1.7;color:var(--text)!important;background:var(--soft)!important}
+h1,h2,h3,.h4,.h5,.navbar-brand,.brandmark{font-family:'Cormorant Garamond',serif!important;font-weight:700;color:var(--navy)}
+a{color:var(--navy)}a:hover{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+b,strong,th,.fw-bold{font-weight:500!important}
+
+/* Header */
+.navbar{min-height:100px;padding:.75rem 0;background:#fff!important;border-top:3px solid var(--gold);border-bottom:1px solid var(--line)}
+.navbar .container,.navbar .container-fluid{max-width:1400px;padding-inline:1.5rem;gap:1rem}
+.navbar .container>div{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+
+/* Logo */
+.logo,.navbar .logo{display:flex;align-items:center;gap:15px;margin:0;padding:0;color:var(--navy)!important;text-decoration:none}
+.navbar .navbar-brand:not(.logo){font-size:2.4rem;color:var(--navy)!important}
+.brandmark{font-size:2.6rem;line-height:1;font-weight:600}
+.brandmark i{font-style:normal;color:var(--gold)}
+.sub{display:block;border-left:1px solid #d5d3cc;padding-left:15px;font:700 .72rem/1.35 'Jost',sans-serif;letter-spacing:.14em;color:var(--gold)}
+
+/* Page */
+main.container{max-width:1400px!important;padding:3rem 1.5rem 4rem}
+main.container>h1{margin:0 0 2.5rem!important;text-align:center;font-size:clamp(2.5rem,5vw,4rem);line-height:1.12;background:linear-gradient(100deg,var(--navy) 35%,var(--gold) 50%,var(--navy) 65%) 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:shine 7s linear infinite}
+main.container>h1::after{content:"\25C6";display:block;width:180px;margin:.75rem auto 0;font:1rem/1 sans-serif;color:var(--gold);-webkit-text-fill-color:var(--gold);text-align:center;background:linear-gradient(var(--gold),var(--gold)) left/70px 1px no-repeat,linear-gradient(var(--gold),var(--gold)) right/70px 1px no-repeat}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+
+/* Tabs */
+.nav.nav-pills{justify-content:center;gap:.6rem;margin:0 0 2rem!important;padding:0!important}
+.nav-pills .nav-link{padding:.55rem 1.4rem;border:1px solid var(--gold);border-radius:999px;background:#fff;color:var(--navy);font-weight:400}
+.nav-pills .nav-link:hover{background:#fbf5e6;color:var(--navy)}
+.nav-pills .nav-link.active,.nav-pills .show>.nav-link{background:var(--navy)!important;border-color:var(--navy);color:#fff!important}
+
+/* Buttons */
+.btn{padding:.55rem 1.4rem;border-radius:999px!important;font-weight:500!important;letter-spacing:.02em;box-shadow:none!important;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary,.btn-success,.btn-light,.btn-warning{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}
+.btn-primary:hover,.btn-success:hover,.btn-light:hover,.btn-warning:hover{box-shadow:inset 0 -3px var(--gold)!important}
+.btn-outline-primary,.btn-outline-success,.btn-outline-warning,.btn-outline-light,.btn-outline-secondary{background:#fff!important;border-color:var(--gold)!important;color:var(--navy)!important}
+.btn-outline-primary:hover,.btn-outline-success:hover,.btn-outline-warning:hover,.btn-outline-light:hover,.btn-outline-secondary:hover{background:#fbf5e6!important}
+.btn-outline-danger{background:#fff!important;border-color:#c77b75!important;color:#a64d48!important}
+.btn-outline-danger:hover{background:#a64d48!important;color:#fff!important}
+
+/* Forms */
+label,.form-label{margin-bottom:.35rem;font-weight:400}
+.form-control,.form-select{min-height:46px;padding:.6rem .9rem;border:1px solid var(--line);border-radius:8px;background-color:#fff;font:inherit}
+.form-control:focus,.form-select:focus{border-color:var(--gold);box-shadow:0 0 0 .2rem #b8933f2b}
+
+/* Cards */
+.card,.border.rounded,.bg-white.shadow-sm{background:#fff!important;border:1px solid var(--line)!important;border-radius:24px!important;box-shadow:0 30px 60px -45px #14284b80!important}
+.card-body{padding:2rem}
+
+/* Tables */
+.table-responsive{margin-bottom:2rem;border:0;border-radius:16px;overflow-x:auto;box-shadow:0 30px 60px -45px #14284b80}
+.table{margin:0!important;--bs-table-bg:transparent;border-collapse:separate;border-spacing:0;vertical-align:middle}
+.table thead th{padding:1rem!important;background:var(--navy)!important;color:#fff!important;border:0;white-space:nowrap}
+.table tbody td{padding:1.1rem 1rem!important;background:#fff!important;color:#253754;border:0;border-bottom:1px solid var(--line);transition:background-color .25s}
+.table tbody tr:hover td{background:#eaf2fa!important}
+.table tbody tr:last-child td{border-bottom:0}
+.table a:not(.btn){color:var(--navy);text-decoration-color:var(--gold);text-underline-offset:3px}
+
+/* Alerts */
+.alert{padding:1rem 1.25rem;border:1px solid var(--line);border-radius:12px}
+.alert-success{background:#edf5ef;color:#315f40}
+.alert-warning{background:#fbf5e6;color:#7a5d1f}
+.alert-danger{background:#fbefed;color:#8d3e38}
+
+/* Booking actions */
+.booking-actions-cell{width:280px;min-width:280px}
+.booking-actions{display:grid;grid-template-columns:repeat(2,minmax(112px,1fr));gap:8px;min-width:240px}
+.booking-actions form{display:flex;margin:0;min-width:0}
+.booking-actions .btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:38px;margin:0!important;padding:.4rem .6rem;font-size:.85rem;line-height:1.25;text-align:center}
+.booking-status{display:inline-flex;padding:.25rem .8rem;border-radius:999px;font-size:.82rem;font-weight:500;white-space:nowrap}
+.status-approved{background:#edf5ef;color:#315f40}
+.status-pending{background:#fbf4e5;color:#86682d}
+.status-rejected,.status-cancelled{background:#fbefed;color:#98534d}
+.status-released{background:#eef2f8;color:#405575}
+
+@media(max-width:767px){
+body{font-size:1rem}
+main.container{padding:2rem 1rem 3rem}
+.table{min-width:950px}
+.brandmark{font-size:2.1rem}
+}
+@media(max-width:575px){.sub{display:none}}
+@media(prefers-reduced-motion:reduce){main.container>h1{animation:none}.btn:hover{transform:none}}
+
+/* Slots page */
+form.card{font-size:1.05rem}
+form.card h2{margin-bottom:1.5rem;text-align:center;font-size:2rem;font-variant-numeric:lining-nums}
+.form-control,.form-select{font-family:'Jost',sans-serif;font-weight:300}
+.form-check-input{width:1.15em;height:1.15em;border-color:var(--gold)}
+.form-check-input:checked{background-color:var(--navy);border-color:var(--navy)}
+.form-check-input:focus{border-color:var(--gold);box-shadow:0 0 0 .2rem #b8933f2b}
+form.card .my-3{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-block:1.75rem!important}
+form.card .form-check-inline{margin:0;padding:.4rem 1rem .4rem 2.6rem;border:1px solid var(--line);border-radius:999px}
+form.card button[name="action"]{display:block;min-width:220px;margin-inline:auto}
+main.container>form[method="get"]{justify-content:center;align-items:center}
+main.container>form.mb-3:not(.card){text-align:center;margin-bottom:2rem!important}

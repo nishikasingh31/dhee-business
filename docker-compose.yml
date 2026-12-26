@@ -1,0 +1,35 @@
+# For your own computer. Change both passwords before using this on a server.
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./:/var/www/html
+    environment:
+      DB_HOST: db
+      DB_NAME: dhee_booking
+      DB_USER: dhee
+      DB_PASS: change_me_dhee
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: dhee_booking
+      MYSQL_USER: dhee
+      MYSQL_PASSWORD: change_me_dhee
+      MYSQL_ROOT_PASSWORD: change_me_root
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-udhee", "-pchange_me_dhee"]
+      interval: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  dbdata:
