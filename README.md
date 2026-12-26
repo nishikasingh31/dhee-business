@@ -4,14 +4,15 @@
 
 1. Install Docker Desktop and start it.
 2. Clone the repository, open its folder and run:
-
-   ```bash
-   docker compose up -d --build
+ ```bash
+git clone https://github.com/nishikasingh31/dhee-business.git
+cd dhee-business
+docker compose up -d --build
    ```
 
-3. Open `http://localhost:8080/install.php` once to create the admin.
-4. Delete `install.php` and run the command from step 2 again.
-5. Sign in at `http://localhost:8080/admin/login.php` to manage bookings and slots.
+4. Open `http://localhost:8080/install.php` once to create the admin.
+5. Delete `install.php` and run the command from step 2 again.
+6. Sign in at `http://localhost:8080/admin/login.php` to manage bookings and slots.
 
 Open the site:
 
