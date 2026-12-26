@@ -13,6 +13,11 @@
 4. Delete `install.php` and run the command from step 2 again.
 5. Sign in at `http://localhost:8080/admin/login.php` to manage bookings and slots.
 
+Open the site:
+
+Website: http://localhost:8080
+Admin: http://localhost:8080/admin/login.php
+
 Slots open automatically for Monday to Friday, 10:00 to 19:00, up to 90 days ahead. Change this in `includes/db.php`.
 
 Run the same command again after changing any file.
