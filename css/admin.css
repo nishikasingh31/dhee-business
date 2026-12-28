@@ -6,7 +6,7 @@ body,body.bg-light{font-family:'Jost',sans-serif!important;font-weight:300;font-
 h1,h2,h3,.h4,.h5,.navbar-brand,.brandmark{font-family:'Cormorant Garamond',serif!important;font-weight:700;color:var(--navy)}
 a{color:var(--navy)}a:hover{color:var(--gold)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-b,strong,th,.fw-bold{font-weight:500!important}
+
 
 /* Header */
 .navbar{min-height:100px;padding:.75rem 0;background:#fff!important;border-top:3px solid var(--gold);border-bottom:1px solid var(--line)}
