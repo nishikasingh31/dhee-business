@@ -30,8 +30,8 @@ function now(): string { return date('Y-m-d H:i:s'); }
 
 // ---- Times open automatically: change these to suit you ----
 const OPEN_WEEKDAYS = [1, 2, 3, 4, 5];  // 1 = Monday ... 7 = Sunday
-const OPEN_FROM     = '09:00';
-const OPEN_UNTIL    = '18:00';
+const OPEN_FROM     = '09:30';
+const OPEN_UNTIL    = '18:30';
 const OPEN_DAYS     = 90;               // how far ahead
 
 /** Adds missing slots. Existing ones, including removed or closed ones, are left alone. */
