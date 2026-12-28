@@ -30,7 +30,7 @@ function times(){
   return b;
  }));
  const s=(days[day]||[]).find(x=>x.id===slot);
- $('picked').textContent=s?`${nice(day)} at ${t12(s.time)} IST`:day?`${nice(day)}: choose a time.`:'Choose a date.';
+ $('picked').textContent=s?`${nice(day)} at ${t12(s.time)} IST`:day?`${nice(day)}: Choose a time.`:'Choose a date.';
 }
 async function load(){
  try{
