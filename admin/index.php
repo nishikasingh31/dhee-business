@@ -34,13 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         run("UPDATE bookings SET status = ? WHERE id = ?", [$new, $id]);
     }
-    if ($action === 'close') run("UPDATE slots SET is_active = 0 WHERE id = ?", [$b['slot_id']]);
     db()->commit();
 
     flash(['approve' => 'Approved. Send the client their confirmation.',
            'reject'  => 'Rejected. The slot is open again.',
            'release' => 'Released. The slot is open again. Tell the client.',
-           'close'   => 'Cancelled and slot closed. Tell the client.',
+           'close'   => 'Cancelled. The slot is open again. Tell the client.',
            'delete'  => 'Booking deleted.'][$action]);
 
     // Calendar errors never undo the booking decision.
@@ -102,7 +101,7 @@ if ($r['status'] === 'approved') {
     button($r['id'], 'release', 'Release slot', 'btn-outline-warning', 'Cancel this booking and reopen the slot?');
 }
 if (in_array($r['status'], ['pending', 'approved'], true))
-    button($r['id'], 'close', 'Cancel and close', 'btn-outline-danger', 'Cancel this booking and close the slot?');
+    button($r['id'], 'close', 'Cancel booking', 'btn-outline-danger', 'Cancel this booking and reopen the slot?');
 if (in_array($r['status'], DELETABLE, true))
     button($r['id'], 'delete', 'Delete', 'btn-outline-danger', 'Delete this booking permanently?'); ?>
 </div></td></tr><?php endforeach ?></tbody></table></div>
