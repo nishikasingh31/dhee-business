@@ -73,6 +73,7 @@ function button(int $id, string $action, string $label, string $class, string $c
 }
 
 page_top('Bookings'); ?>
+<?php if (OFFICE_ADDRESS === ''): ?><div class="alert alert-warning">Office address is not set, so clients will not receive it. Add <code>OFFICE_ADDRESS</code> in <code>includes/config.php</code>.</div><?php endif ?>
 <ul class="nav nav-pills mb-3"><?php foreach (VIEWS as $k => $label): ?>
 <li class="nav-item"><a class="nav-link <?= $k === $view ? 'active' : '' ?>" href="?view=<?= $k ?>"><?= $label ?></a></li>
 <?php endforeach ?></ul>

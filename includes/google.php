@@ -49,7 +49,8 @@ function gcal_add(array $b): string
         ['Authorization: Bearer ' . gcal_token(), 'Content-Type: application/json'],
         json_encode([
             'summary'     => ($online ? 'Online' : 'Office') . " meeting: {$b['name']} ({$b['company']})",
-            'description' => "Phone: {$b['phone']}\nEmail: " . ($b['email'] ?? '') . ($online && MEETING_LINK ? "\nJoin: " . MEETING_LINK : ''),
+            'description' => "Phone: {$b['phone']}\nEmail: " . ($b['email'] ?? '') . ($online && MEETING_LINK ? "\nJoin: " . MEETING_LINK : '')
+                             . (!$online && OFFICE_ADDRESS ? "\nOffice address: " . OFFICE_ADDRESS : ''),
             'location'    => $online ? MEETING_LINK : OFFICE_ADDRESS,
             'start' => ['dateTime' => $start->format('c'), 'timeZone' => TIMEZONE],
             'end'   => ['dateTime' => $end->format('c'),   'timeZone' => TIMEZONE],
@@ -68,11 +69,15 @@ function gcal_link(array $b, bool $invite = false): string
     $end   = (clone $start)->modify('+' . SLOT_MINUTES . ' minutes');
     // "add" puts the client in the guest list when you create the event.
     $guest = $invite && !empty($b['email']) ? ['add' => $b['email']] : [];
+    $details = $b['mode'] === 'online'
+        ? (MEETING_LINK ? 'Join here: ' . MEETING_LINK : '')
+        : (OFFICE_ADDRESS ? 'Office visit. Our address: ' . OFFICE_ADDRESS : '');
     return 'https://calendar.google.com/calendar/render?' . http_build_query($guest + [
         'action' => 'TEMPLATE',
         'text'   => 'Meeting with Dhee Business Development',
         'dates'  => $start->format('Ymd\THis') . '/' . $end->format('Ymd\THis'),
         'ctz'    => TIMEZONE,
+        'details' => $details,
         'location' => $b['mode'] === 'online' ? MEETING_LINK : OFFICE_ADDRESS,
     ]);
 }

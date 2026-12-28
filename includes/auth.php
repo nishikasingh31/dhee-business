@@ -33,7 +33,7 @@ function page_top(string $title): void
     ?><!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title><?= h($title) ?> | Dhee Admin</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="../css/admin.css?v=20261226-3" rel="stylesheet">
+<link href="../css/admin.css?v=20261228-1" rel="stylesheet">
 </head><body class="bg-light">
 <nav class="navbar navbar-expand-lg mb-4"><div class="container"><a class="navbar-brand logo" href="index.php"><span class="brandmark">Dhee<i>.</i></span><span class="sub">ADMIN<br>DASHBOARD</span></a>
 <?php if ($signedIn): ?><div class="d-flex gap-2 align-items-center">

@@ -8,7 +8,7 @@ define('DB_PASS', getenv('DB_PASS') ?: '');
 // ---- Business details ----
 const TIMEZONE       = 'Asia/Kolkata';
 const SLOT_MINUTES   = 30;
-const OFFICE_ADDRESS = '';   // shown for office meetings
+const OFFICE_ADDRESS = 'Dhee Business Development, Bengaluru.';   // shown for office meetings
 const MEETING_LINK   = '';   // your Google Meet / Zoom room, used for online meetings
 
 // ---- Google Calendar sync (optional, see README) ----
